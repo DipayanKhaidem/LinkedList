@@ -118,11 +118,59 @@ void deleteNode(Node* temp){
     temp->next=temp->back=nullptr;
     free(temp);
 }
+//Insert before head
+Node* insertBeforeHead(Node* head,int val){
+    Node* newHead=new Node(val,head,nullptr);
+    head->back=newHead;
+    return newHead;
+}
+//Insert before tail
+Node* insertBeforeTail(Node*head,int val){
+    if(head->next==NULL){
+        insertBeforeHead(head,val);
+    }
+    Node* tail=head;
+    while(tail->next!=NULL){
+        tail=tail->next;
+    }
+    Node* prev=tail->back;
+    Node* newNode=new Node(val,tail,prev);
+    prev->next=newNode;
+    tail->back=newNode;
+    return head;
+
+}
+//Insert before kth position
+Node* insertBeforeKthPosition(Node* head,int k,int val){
+    if(k==1){
+        return insertBeforeHead(head,val);
+    }
+    Node* temp=head;
+    int count=0;
+    while(temp!=NULL){
+        count=count+1;
+        if(count==k) break;
+        temp=temp->next;
+    }
+    Node* prev=temp->back;
+    Node* newNode=new Node(val,temp,prev);
+    prev->next=newNode;
+    temp->back=newNode;
+    return head;
+}
+//Insert before a given node
+void insertBeforeNode(Node* node,int val){
+    Node* prev=node->back;
+    Node* newNode=new Node(val,node,prev);
+    prev->next=newNode;
+    node->back=newNode;
+
+}
 int main(){
     vector<int> arr={12,5,8,7};
     Node* head=convertArr2DLL(arr);
 
-   deleteNode(head->next);
+   insertBeforeNode(head->next,100);
     print(head);
     return 0;
 }
